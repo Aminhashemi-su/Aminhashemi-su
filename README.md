@@ -17,14 +17,14 @@
 
 ### Two systems I built end to end
 
-<sub>Talero Hire is deprecated; its case study documents how it was built.</sub>
+<sub>Talero Screening is deprecated; its case study documents how it was built.</sub>
 
 <a href="https://aminhashemi.com/projects/talero-ats">
   <picture>
     <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/talero-ats-narrow-dark.svg">
     <source media="(max-width: 600px)" srcset="assets/talero-ats-narrow.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/talero-ats-dark.svg">
-    <img src="assets/talero-ats.svg" width="100%" alt="Talero Hire (deprecated, first named Talero ATS), an AI hiring platform that kept candidate data in the EU. A CV arrives, is pseudonymised, goes to Gemini on Vertex AI in the EU with no fallback provider, gets a four-part review, is written to an audit log, and a recruiter makes the decision. An unreadable CV stops with an error instead of getting a score.">
+    <img src="assets/talero-ats.svg" width="100%" alt="Talero Screening (deprecated, first named Talero ATS), an AI hiring platform that kept candidate data in the EU. A CV arrives, is pseudonymised, goes to Gemini on Vertex AI in the EU with no fallback provider, gets a four-part review, is written to an audit log, and a recruiter makes the decision. An unreadable CV stops with an error instead of getting a score.">
   </picture>
 </a>
 <br><br>
@@ -43,7 +43,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/numbers-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/numbers-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img src="assets/numbers.svg" width="100%" alt="300+ CVs processed by Talero Hire in four languages. 1,000+ players of Talero's career game. 410 offline tests in RoleLens. 0.93 ranking accuracy for Gemini against 0.78 for GPT-5 mini. 45 seconds to restore a stuck container after a 31-minute outage. 6 to 10 seconds per request with the smallest EU Gemini model, against 35 to 94 seconds for the larger ones.">
+  <img src="assets/numbers.svg" width="100%" alt="300+ CVs processed by Talero Screening in four languages. 1,000+ players of Talero's career game. 410 offline tests in RoleLens. 0.93 ranking accuracy for Gemini against 0.78 for GPT-5 mini. 45 seconds to restore a stuck container after a 31-minute outage. 6 to 10 seconds per request with the smallest EU Gemini model, against 35 to 94 seconds for the larger ones.">
 </picture>
 
 ### Things that broke, and what I changed
@@ -52,10 +52,10 @@ The model is the easy part. These are the moments that decided how I build.
 
 | Where | What broke | What I changed |
 |:--|:--|:--|
-| Talero Hire | A deploy left the API hung for **31 minutes**. | Health checks and a watchdog. A stuck container now comes back in **about 45 s**. |
-| Talero Hire | A scanned CV with zero readable characters still got a score of **48**, and nobody was warned. | One Gemini call now reads the PDF directly, and an empty or unreadable file **stops with an error**. |
-| Talero Hire | The two larger EU Gemini models took **35–94 s** and gave near-identical scores. | Tested all three on real CVs. The smallest took **6–10 s** and was the only one that told candidates apart, so it went live. |
-| Talero Hire | An empty setting put production into a crash loop. | Two pre-deploy checks now stop a release before it starts. |
+| Talero Screening | A deploy left the API hung for **31 minutes**. | Health checks and a watchdog. A stuck container now comes back in **about 45 s**. |
+| Talero Screening | A scanned CV with zero readable characters still got a score of **48**, and nobody was warned. | One Gemini call now reads the PDF directly, and an empty or unreadable file **stops with an error**. |
+| Talero Screening | The two larger EU Gemini models took **35–94 s** and gave near-identical scores. | Tested all three on real CVs. The smallest took **6–10 s** and was the only one that told candidates apart, so it went live. |
+| Talero Screening | An empty setting put production into a crash loop. | Two pre-deploy checks now stop a release before it starts. |
 | RoleLens | A provider answered **200 OK** with valid JSON for only **3 of 20** jobs. | Every job must come back exactly once or it stays queued. The provider was dropped. |
 | RoleLens | Two identical re-judgements disagreed on **6 of 40** matches. | Jobs near the line are judged twice and decided on the average. |
 | RoleLens | Replaying stored AI answers found **two bugs** in my own Swedish-language rules. | Rule changes are replayed through the real decision code before every release. |

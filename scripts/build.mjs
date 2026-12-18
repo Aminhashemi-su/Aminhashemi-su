@@ -40,7 +40,7 @@ const STREAM = {
 
 const TALERO_ATS = {
   kicker: 'TALERO AI · CO-FOUNDER',
-  title: 'Talero Hire',
+  title: 'Talero Screening',
   summary:
     'Deprecated. An AI hiring platform, first named Talero ATS, that explained every score and kept candidate data in the EU. Ranking people is high-risk AI under the EU AI Act, so the trust was designed in, not added.',
   badges: [{ label: 'Deprecated' }, { label: '300+ CVs · 4 languages' }],
@@ -113,7 +113,7 @@ const DESKWIDGETS = {
 };
 
 const NUMBERS = [
-  { big: '300+', label: 'CVs processed by Talero Hire, in four languages', viz: { type: 'dots', count: 30, caption: 'one dot = 10 CVs' } },
+  { big: '300+', label: 'CVs processed by Talero Screening, in four languages', viz: { type: 'dots', count: 30, caption: 'one dot = 10 CVs' } },
   { big: '1,000+', label: "players of Talero's career-assessment game", viz: { type: 'dots', count: 100, caption: 'one dot = 10 players' } },
   { big: '410', label: 'offline tests in RoleLens, no network or API key', viz: { type: 'chips', labels: ['Linux', 'macOS', 'Windows'] } },
   {

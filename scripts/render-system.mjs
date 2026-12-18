@@ -1,6 +1,6 @@
 // One product drawn as the pipeline it really is: numbered stages, a rail beneath
 // them, and packets of data travelling the rail. Each packet stops where the real
-// system stops that kind of input, so the motion tells the story: in Talero Hire
+// system stops that kind of input, so the motion tells the story: in Talero Screening
 // every CV reaches a recruiter unless it cannot be read; in RoleLens most ads drop
 // out early and very few reach the end.
 //
